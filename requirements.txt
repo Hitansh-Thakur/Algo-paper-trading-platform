@@ -1,0 +1,5 @@
+pnsea==1.2.1
+Flask==3.1.3
+flask-cors==6.0.5
+pandas==3.1.0
+requests==2.34.2

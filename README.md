@@ -2,7 +2,27 @@
 
 A full-stack **options trading, paper execution, payoff analysis, and historical backtesting terminal** for Indian index derivatives (**NIFTY 50**, **BANK NIFTY**, **FINNIFTY**, **MIDCPNIFTY**), powered by **Flask** + [`pnsea`](https://pypi.org/project/pnsea/), a **2024 1-minute NSE historical dataset**, and a **React 18 + TypeScript + React Financial Charts** frontend.
 
-> 📖 Looking for full API schemas, statutory charge formulas, and strategy parameter breakdowns? See **[README_DETAILED.md](./README_DETAILED.md)**.
+>  Looking for full API schemas, statutory charge formulas, and strategy parameter breakdowns? See **[README_DETAILED.md](./README_DETAILED.md)**.
+
+---
+## 📸 Screenshots
+
+### Live NIFTY 50 Option Chain
+![Live NIFTY 50 Option Chain](screenshots/01-option-chain.png)
+
+### Option Detail — Candlestick, Volume & EMA 20/50
+![Option Detail Candlestick Chart](screenshots/03-option-detail-candlestick.png)
+
+| Greeks, Intrinsic/Time Value & Target Brackets | Black-Scholes Payoff & Theta Decay Simulator |
+| :---: | :---: |
+| ![Option Greeks and Risk Management](screenshots/04-option-greeks-and-risk.png) | ![Black-Scholes Payoff Simulator](screenshots/05-payoff-simulator.png) |
+
+| Quick Order Execution & Statutory Charges | Paper Trading Portfolio & Live Positions |
+| :---: | :---: |
+| ![Quick Order Modal](screenshots/02-quick-order-modal.png) | ![Paper Trading Positions](screenshots/06-positions-portfolio.png) |
+
+### 2024 Strategy Backtesting Engine
+![Strategy Backtesting Engine](screenshots/07-backtesting-engine.png)
 
 ---
 
@@ -42,14 +62,14 @@ A full-stack **options trading, paper execution, payoff analysis, and historical
 
 ---
 
-## 🛠 Tech Stack
+##  Tech Stack
 
 - **Backend**: Python 3.10+, Flask `3.1.3`, Flask-CORS `6.0.5`, `pnsea 1.2.1`, `pandas 3.1.0`, `requests 2.34.2`
 - **Frontend**: React `18.3.1`, TypeScript, Vite `5.4.11`, Tailwind CSS `4.3.4`, `react-financial-charts 2.0.1`, D3, `lucide-react`
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### 1. Install Dependencies
 
@@ -81,36 +101,6 @@ npm run dev
 
 ---
 
-## 📂 Project Structure
 
-```text
-option trading/
-├── app.py                        # Flask REST API & frontend static host
-├── nse_provider.py               # pnsea NSE wrapper, caching & IST market hours
-├── trading_engine.py             # Paper trading engine, margin, SL/TP & charges
-├── historical_data_service.py    # 2024 1-minute cash & options dataset loader
-├── backtesting_engine.py         # 7-strategy backtester & performance analytics
-├── requirements.txt / run.bat    # Python dependencies & Windows launcher
-├── README_DETAILED.md            # Full documentation, formulas & API schemas
-├── data/                         # portfolio.json & 2024/ historical CSV dataset
-└── frontend/                     # React + TypeScript + Vite + React Financial Charts
-    ├── vite.config.ts
-    ├── dist/                     # Production build served by Flask
-    └── src/
-        ├── App.tsx, context/, services/, types/, utils/
-        └── components/           # Navbar, OrderModal, OptionChain, OptionDetail,
-                                  # Charts, Portfolio, Orders, Settings, Backtesting
-```
-
----
-
-## 🔌 API Endpoints Overview
-
-- **System & Market**: `GET /`, `GET /api/docs`, `GET /api/health`, `GET /api/market-status`, `GET /api/indices`
-- **Market Data**: `GET /api/option-chain`, `GET /api/quote`, `GET /api/options/candles` (`/api/candles`)
-- **Paper Trading**: `GET /api/account` (`/api/portfolio`), `POST /api/order`, `POST /api/position/update`, `POST /api/position/close`, `GET|POST /api/account/settings`, `POST /api/account/reset`
-- **Backtesting & Live Strategy**: `GET /api/backtest/strategies`, `GET /api/backtest/data/status`, `POST /api/backtest/data/fetch`, `POST /api/backtest/run`, `POST /api/strategy/execute-917` (`/api/strategy/execute-916`)
-
----
 
 ## Author: Hitansh Thakur
